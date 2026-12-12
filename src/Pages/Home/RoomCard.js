@@ -33,6 +33,7 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { ChevronLeft, ChevronRight, Close, Circle } from '@mui/icons-material';
 import Header from '../../Components/Layout/Header';
 import Footer from '../../Components/Layout/Footer';
+import { BOOKING_CLOSED, BOOKING_CLOSED_LABEL } from '../../bookingConfig';
 
 // Hardcoded image paths for each room
 const localRoomImages = {
@@ -464,6 +465,7 @@ const RoomCard = () => {
   };
 
   const handleBookNow = (room) => {
+    if (BOOKING_CLOSED) return;
     navigate('/HotelBookingForm', {
       state: {
         selectedRoom: room,
@@ -674,6 +676,7 @@ const RoomCard = () => {
                               color="primary"
                               fullWidth
                               onClick={() => handleBookNow(room)}
+                              disabled={BOOKING_CLOSED}
                               sx={{
                                 fontWeight: 600,
                                 "&:hover": {
@@ -683,7 +686,7 @@ const RoomCard = () => {
                                 transition: "all 0.3s ease",
                               }}
                             >
-                              Book Now
+                              {BOOKING_CLOSED ? BOOKING_CLOSED_LABEL : "Book Now"}
                             </Button>
                           </CardContent>
                         </Card>

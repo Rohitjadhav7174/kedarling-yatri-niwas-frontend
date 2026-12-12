@@ -15,6 +15,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom"; // ✅ Added for navigation
 import logo from "../../Assets/PH-Thane-City-purple-PNG-1White.png";
+import { BOOKING_CLOSED, BOOKING_CLOSED_LABEL } from "../../bookingConfig";
 
 function Header() {
   const theme = useTheme();
@@ -31,6 +32,7 @@ function Header() {
   };
 
   const handleSubmit = () => {
+    if (BOOKING_CLOSED) return;
     console.log('Navigating to booking form');
     navigate('/HotelBookingForm'); // ✅ Corrected route
   };
@@ -99,6 +101,7 @@ function Header() {
                 variant="contained"
                 color="primary"
                 onClick={handleSubmit}
+                disabled={BOOKING_CLOSED}
                 sx={{
                   ml: 2,
                   transition: 'all 0.3s ease',
@@ -108,7 +111,7 @@ function Header() {
                   },
                 }}
               >
-                Book Now
+                {BOOKING_CLOSED ? BOOKING_CLOSED_LABEL : "Book Now"}
               </Button>
             </Box>
           ) : (
@@ -131,11 +134,11 @@ function Header() {
                 {item.name}
               </MenuItem>
             ))}
-            <MenuItem onClick={() => {
+            <MenuItem disabled={BOOKING_CLOSED} onClick={() => {
               handleMenuClose();
               handleSubmit();
             }}>
-              Book Now
+              {BOOKING_CLOSED ? BOOKING_CLOSED_LABEL : "Book Now"}
             </MenuItem>
           </Menu>
         </Toolbar>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Box, Typography, Button, Container, IconButton } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { BOOKING_CLOSED, BOOKING_CLOSED_LABEL } from '../../bookingConfig';
 
 import { ArrowForward, PlayArrow, KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material';
 import HomeImg from "./home.png"
@@ -32,6 +33,7 @@ const HomeSlider = () => {
   };
 
   const handleSubmit = () => {
+    if (BOOKING_CLOSED) return;
     console.log('Form submitted:', formData);
     navigate('/HotelBookingForm'); // replace with your actual route
   };
@@ -418,9 +420,10 @@ const StyledButton = styled(Button)(({ theme }) => ({
               fullWidth
               variant="contained"
               onClick={handleSubmit}
-              sx={{ height: '56px' }} // Match input height
+              disabled={BOOKING_CLOSED}
+              sx={{ height: '56px', '&.Mui-disabled': { backgroundColor: 'rgba(120,120,120,0.8)', color: 'white' } }} // Match input height
             >
-              Check Availability
+              {BOOKING_CLOSED ? BOOKING_CLOSED_LABEL : 'Check Availability'}
             </StyledButton>
           </Grid>
         </Grid>

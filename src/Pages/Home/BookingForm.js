@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BOOKING_CLOSED, BOOKING_CLOSED_MESSAGE } from '../../bookingConfig';
 import { 
   Stepper, 
   Step, 
@@ -763,7 +764,17 @@ const BookingForm = () => {
           <Typography variant="h4" gutterBottom textAlign="center" sx={{ mb: 4, color: 'primary.main' }}>
             Hotel Room Booking
           </Typography>
-          
+
+          {BOOKING_CLOSED ? (
+            <Box sx={{ textAlign: 'center', py: 6 }}>
+              <Typography variant="h5" gutterBottom color="error.main" sx={{ fontWeight: 'bold' }}>
+                Bookings Full
+              </Typography>
+              <Typography color="text.secondary">
+                {BOOKING_CLOSED_MESSAGE}
+              </Typography>
+            </Box>
+          ) : (<>
           <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 4 }}>
             {steps.map((label) => (
               <Step key={label}>
@@ -849,6 +860,7 @@ const BookingForm = () => {
               </Button>
             </DialogActions>
           </Dialog>
+          </>)}
         </Paper>
       </Box>
       <Footer />
