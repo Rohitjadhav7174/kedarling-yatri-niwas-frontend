@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BOOKING_CLOSED, BOOKING_CLOSED_LABEL } from "../../bookingConfig";
 import { 
   Facebook, 
   Instagram, 
@@ -216,8 +217,9 @@ const CompactFooter = () => {
                 Opp. Babujamal Darga, Kolhapur
               </p>
               <a 
-                href="/rooms-card" 
-                style={footerStyles.gradientBtn}
+                href={BOOKING_CLOSED ? undefined : "/rooms-card"}
+                aria-disabled={BOOKING_CLOSED}
+                style={BOOKING_CLOSED ? { ...footerStyles.gradientBtn, opacity: 0.5, cursor: "not-allowed", pointerEvents: "none" } : footerStyles.gradientBtn}
                 onMouseEnter={(e) => {
                   e.target.style.transform = 'scale(1.05)';
                   e.target.style.boxShadow = '0 5px 15px rgba(255, 107, 53, 0.3)';
@@ -227,7 +229,7 @@ const CompactFooter = () => {
                   e.target.style.boxShadow = 'none';
                 }}
               >
-                Book Now
+                {BOOKING_CLOSED ? BOOKING_CLOSED_LABEL : "Book Now"}
               </a>
             </div>
 

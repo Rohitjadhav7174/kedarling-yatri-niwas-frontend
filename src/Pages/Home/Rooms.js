@@ -1,4 +1,5 @@
 import React from "react";
+import { BOOKING_CLOSED, BOOKING_CLOSED_LABEL } from "../../bookingConfig";
 import {
   Container,
   Grid,
@@ -139,6 +140,7 @@ const Rooms = () => {
                       to={room.link}
                       variant="contained"
                       color="secondary"
+                      disabled={BOOKING_CLOSED}
                       fullWidth
                       size={isMobile ? "medium" : "large"}
                       sx={{
@@ -153,7 +155,7 @@ const Rooms = () => {
                         transition: "all 0.3s ease",
                       }}
                     >
-                      Book Now
+                      {BOOKING_CLOSED ? BOOKING_CLOSED_LABEL : "Book Now"}
                     </Button>
                   </CardContent>
                 </Card>
