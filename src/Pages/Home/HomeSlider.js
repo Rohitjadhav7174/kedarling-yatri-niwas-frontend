@@ -62,16 +62,28 @@ const HomeSlider = () => {
   WebkitBackdropFilter: 'blur(12px)', // Safari support
   border: '1px solid rgba(255, 255, 255, 0.2)',
   borderRadius: '8px',
-  padding: theme.spacing(3, 1),
+  padding: theme.spacing(3, 2),
   maxWidth: '1200px',
   margin: '0 auto',
   width: '100%',
+  boxSizing: 'border-box',
   [theme.breakpoints.down('md')]: {
-    padding: theme.spacing(2, 9),
+    padding: theme.spacing(2.5, 2),
+  },
+  [theme.breakpoints.down('sm')]: {
+    padding: theme.spacing(2, 1.5),
   },
 }));
 
 const StyledTextField = styled(TextField)(({ theme }) => ({
+  '& .Mui-disabled': {
+    color: 'rgba(255, 255, 255, 0.6)',
+    WebkitTextFillColor: 'rgba(255, 255, 255, 0.6)',
+    cursor: 'not-allowed',
+  },
+  '& .MuiInputLabel-root.Mui-disabled': {
+    color: 'rgba(255, 255, 255, 0.6)',
+  },
   '& .MuiInputBase-root': {
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
     border: '1px solid rgba(255, 255, 255, 0.3)',
@@ -113,6 +125,17 @@ const StyledTextField = styled(TextField)(({ theme }) => ({
 }));
 
 const StyledFormControl = styled(FormControl)(({ theme }) => ({
+  '& .Mui-disabled': {
+    color: 'rgba(255, 255, 255, 0.6)',
+    WebkitTextFillColor: 'rgba(255, 255, 255, 0.6)',
+    cursor: 'not-allowed',
+  },
+  '& .MuiInputLabel-root.Mui-disabled': {
+    color: 'rgba(255, 255, 255, 0.6)',
+  },
+  '& .MuiSelect-icon.Mui-disabled': {
+    color: 'rgba(255, 255, 255, 0.4)',
+  },
   '& .MuiInputLabel-root': {
     color: 'white',
     fontSize: '0.875rem',
@@ -197,9 +220,12 @@ const StyledButton = styled(Button)(({ theme }) => ({
     <Box
       sx={{
         position: 'relative',
-        height: '100vh',
+        minHeight: { xs: '100svh', md: '100vh' },
+        height: { xs: 'auto', md: '100vh' },
         width: '100%',
         overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
         '&::before': {
           content: '""',
           position: 'absolute',
@@ -237,9 +263,13 @@ const StyledButton = styled(Button)(({ theme }) => ({
         maxWidth="lg"
         sx={{
           position: 'relative',
-          height: '100%',
+          flex: 1,
+          minHeight: { xs: '60vh', md: 'auto' },
+          py: { xs: 6, md: 0 },
+          px: { xs: 7, sm: 9, md: 3 },
           display: 'flex',
           alignItems: 'center',
+          justifyContent: { xs: 'center', md: 'flex-start' },
           zIndex: 3,
         }}
       >
@@ -276,7 +306,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
               <Typography
                 variant="h1"
                 sx={{
-                  fontSize: { xs: '2.5rem', md: '4rem', lg: '5rem' },
+                  fontSize: { xs: '2rem', sm: '2.75rem', md: '4rem', lg: '5rem' },
                   fontWeight: 300,
                   lineHeight: 1.1,
                   mb: 3,
@@ -289,7 +319,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
               <Typography
                 variant="body1"
                 sx={{
-                  fontSize: { xs: '1rem', md: '1.2rem' },
+                  fontSize: { xs: '0.95rem', md: '1.2rem' },
                   lineHeight: 1.6,
                   mb: 4,
                   opacity: 0.9,
@@ -311,24 +341,27 @@ const StyledButton = styled(Button)(({ theme }) => ({
 
        <Box
       sx={{
-        position: 'absolute',
-        bottom: { xs: '20px', md: '40px' },
-        top:'700px',
-        left: '50%',
-        transform: 'translateX(-50%)',
+        position: { xs: 'relative', md: 'absolute' },
+        bottom: { md: '72px' },
+        left: { md: '50%' },
+        transform: { md: 'translateX(-50%)' },
         width: '100%',
-        maxWidth: { xs: '90%', md: '90%', lg: '1200px' },
+        maxWidth: { xs: '100%', md: '92%', lg: '1200px' },
+        mx: { xs: 'auto', md: 0 },
+        mb: { xs: 8, md: 0 },
         zIndex: 10,
-        px: { xs: 2, md: 0 }
+        px: { xs: 2, sm: 3, md: 0 },
+        boxSizing: 'border-box'
       }}
     >
       <GlassBox elevation={0}>
-        <Grid container spacing={3} alignItems="flex-end">
+        <Grid container spacing={{ xs: 2, md: 3 }} alignItems="flex-end">
           {/* Check In */}
-          <Grid item xs={12} md={2.4}>
+          <Grid item xs={12} sm={6} md={2.4}>
             <StyledTextField
               fullWidth
               type="date"
+              disabled={BOOKING_CLOSED}
               label="Check In"
               value={formData.checkIn}
               onChange={handleChange('checkIn')}
@@ -339,10 +372,11 @@ const StyledButton = styled(Button)(({ theme }) => ({
           </Grid>
 
           {/* Check Out */}
-          <Grid item xs={12} md={2.4}>
+          <Grid item xs={12} sm={6} md={2.4}>
             <StyledTextField
               fullWidth
               type="date"
+              disabled={BOOKING_CLOSED}
               label="Check Out"
               value={formData.checkOut}
               onChange={handleChange('checkOut')}
@@ -353,8 +387,8 @@ const StyledButton = styled(Button)(({ theme }) => ({
           </Grid>
 
           {/* Adults */}
-          <Grid item xs={12} md={2.4}>
-            <StyledFormControl fullWidth>
+          <Grid item xs={6} md={2.4}>
+            <StyledFormControl fullWidth disabled={BOOKING_CLOSED}>
               <InputLabel>Adults</InputLabel>
               <Select
                 value={formData.adults}
@@ -384,8 +418,8 @@ const StyledButton = styled(Button)(({ theme }) => ({
           </Grid>
 
           {/* Children */}
-          <Grid item xs={12} md={2.4}>
-            <StyledFormControl fullWidth>
+          <Grid item xs={6} md={2.4}>
+            <StyledFormControl fullWidth disabled={BOOKING_CLOSED}>
               <InputLabel>Children</InputLabel>
               <Select
                 value={formData.children}
@@ -436,8 +470,8 @@ const StyledButton = styled(Button)(({ theme }) => ({
         onClick={prevSlide}
         sx={{
           position: 'absolute',
-          left: { xs: '10px', md: '30px' },
-          top: '50%',
+          left: { xs: '4px', md: '30px' },
+          top: { xs: '30vh', md: '50%' },
           transform: 'translateY(-50%)',
           zIndex: 4,
           color: 'white',
@@ -458,8 +492,8 @@ const StyledButton = styled(Button)(({ theme }) => ({
         onClick={nextSlide}
         sx={{
           position: 'absolute',
-          right: { xs: '10px', md: '30px' },
-          top: '50%',
+          right: { xs: '4px', md: '30px' },
+          top: { xs: '30vh', md: '50%' },
           transform: 'translateY(-50%)',
           zIndex: 4,
           color: 'white',
@@ -480,7 +514,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
       <Box
         sx={{
           position: 'absolute',
-          bottom: '40px',
+          bottom: { xs: '28px', md: '32px' },
           left: '50%',
           transform: 'translateX(-50%)',
           display: 'flex',
@@ -513,6 +547,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
           position: 'absolute',
           bottom: '20px',
           right: { xs: '20px', md: '40px' },
+          display: { xs: 'none', lg: 'block' },
           zIndex: 4,
         }}
       >
