@@ -32,6 +32,7 @@ import ReviewPayment, { validatePayment } from './ReviewPayment';
 import BookingSummary from './BookingSummary';
 import BookingConfirmation from './BookingConfirmation';
 import {
+  addDaysYMD,
   API_BASE_URL,
   formatINR,
   HOTEL_PHONE_DISPLAY,
@@ -57,7 +58,8 @@ function useInitialStay() {
     let checkIn = toYMD(params.get('checkIn') || state.checkInDate || '');
     let checkOut = toYMD(params.get('checkOut') || state.checkOutDate || '');
     if (checkIn && checkIn < todayYMD()) checkIn = '';
-    if (!checkIn || (checkOut && checkOut <= checkIn)) checkOut = '';
+    if (!checkIn) checkIn = todayYMD();
+    if (!checkOut || checkOut <= checkIn) checkOut = addDaysYMD(checkIn, 1);
     const adults = Math.min(12, Math.max(1, parseInt(params.get('adults'), 10) || 2));
     const children = Math.min(8, Math.max(0, parseInt(params.get('children'), 10) || 0));
     return {
@@ -421,7 +423,7 @@ function BookingPage() {
         {isDesktop && (
           <Grid item md={4} sx={{ position: 'sticky', top: 88 }}>
             {summary}
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 2, px: 1 }}>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 2, px: 1, '& a': { color: 'primary.main', fontWeight: 600 } }}>
               Need help? Call <a href={HOTEL_PHONE_TEL}>{HOTEL_PHONE_DISPLAY}</a>
             </Typography>
           </Grid>
@@ -433,13 +435,13 @@ function BookingPage() {
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <Header />
-      <Box sx={{ bgcolor: '#f6f7f9', minHeight: '80vh', pb: { xs: 4, md: 8 } }}>
+      <Box sx={{ bgcolor: 'background.default', minHeight: '80vh', pb: { xs: 4, md: 8 } }}>
         <Box ref={topRef} sx={{ bgcolor: 'background.paper', borderBottom: 1, borderColor: 'divider', mb: { xs: 2, md: 4 }, scrollMarginTop: 72 }}>
           <Container maxWidth="lg" sx={{ py: { xs: 2.5, md: 4 } }}>
-            <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 2 }}>
+            <Typography variant="overline" color="secondary.dark">
               Kedarling Yatri Nivas · Kolhapur
             </Typography>
-            <Typography variant="h4" component="h1" fontWeight={800} sx={{ fontSize: { xs: '1.6rem', md: '2.1rem' } }}>
+            <Typography variant="h4" component="h1" sx={{ fontSize: { xs: '1.75rem', md: '2.4rem' } }}>
               {booking ? 'Booking received' : 'Book your stay'}
             </Typography>
             {!BOOKING_CLOSED && !booking && (

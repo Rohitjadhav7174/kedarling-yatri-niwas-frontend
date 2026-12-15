@@ -107,7 +107,7 @@ function Header() {
                   transition: 'all 0.3s ease',
                   '&:hover': {
                     transform: 'translateY(-2px)',
-                    boxShadow: '0 4px 12px rgba(94, 13, 114, 0.3)',
+                    boxShadow: '0 6px 16px rgba(122, 28, 42, 0.25)',
                   },
                 }}
               >

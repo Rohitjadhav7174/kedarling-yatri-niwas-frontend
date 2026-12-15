@@ -90,7 +90,7 @@ function PaymentOption({ value, selected, onSelect, icon, title, subtitle }) {
         height: '100%',
         borderColor: selected ? 'primary.main' : 'divider',
         borderWidth: selected ? 2 : 1,
-        bgcolor: selected ? 'rgba(25, 118, 210, 0.04)' : 'background.paper',
+        bgcolor: selected ? 'rgba(122, 28, 42, 0.04)' : 'background.paper',
       }}
     >
       <Radio checked={selected} value={value} inputProps={{ 'aria-label': title }} sx={{ p: 0.5 }} />

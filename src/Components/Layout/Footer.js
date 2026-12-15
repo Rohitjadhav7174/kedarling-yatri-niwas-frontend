@@ -42,12 +42,12 @@ const CompactFooter = () => {
 
   const footerStyles = {
     footer: {
-      background: 'rgb(101, 29, 116)',
+      background: '#2A0E14',
       color: '#333',
       padding: '2rem 0 1rem',
       position: 'relative',
       overflow: 'hidden',
-      borderTop: '1px solid #e5e5e5',
+      borderTop: 'none',
       '&::before': {
         content: '""',
         position: 'absolute',
@@ -55,7 +55,7 @@ const CompactFooter = () => {
         left: 0,
         right: 0,
         height: '3px',
-        background: '#9C27B0',
+        background: 'linear-gradient(90deg, #8E6820, #D9B46A, #8E6820)',
         backgroundSize: '400% 400%',
         animation: 'gradientShift 8s ease infinite',
       }
@@ -113,18 +113,19 @@ const CompactFooter = () => {
       width: '40px',
       height: '40px',
       borderRadius: '50%',
-      color: '#ff6b35',
+      color: '#D9B46A',
       transition: 'all 0.3s ease',
       cursor: 'pointer',
       border: 'none',
       textDecoration: 'none',
     },
     gradientBtn: {
-      background: 'white',
-      color: 'black',
+      background: '#B8892E',
+      color: '#fff',
+      alignSelf: 'flex-start',
       padding: '0.5rem 1.2rem',
       border: 'none',
-      borderRadius: '20px',
+      borderRadius: '8px',
       fontSize: '0.9rem',
       fontWeight: '600',
       cursor: 'pointer',
@@ -134,16 +135,16 @@ const CompactFooter = () => {
       marginTop: '0.5rem',
       '&:hover': {
         transform: 'scale(1.05)',
-        boxShadow: '0 5px 15px rgba(255, 107, 53, 0.3)',
+        boxShadow: '0 5px 15px rgba(184, 137, 46, 0.35)',
       }
     },
     bottom: {
-      borderTop: '1px solid rgba(0, 0, 0, 0.1)',
+      borderTop: '1px solid rgba(255, 255, 255, 0.12)',
       paddingTop: '1rem',
       textAlign: 'center',
     },
     bottomText: {
-      color: '#888',
+      color: 'rgba(255, 255, 255, 0.6)',
       fontSize: '0.85rem',
       margin: 0,
     },
@@ -222,7 +223,7 @@ const CompactFooter = () => {
                 style={BOOKING_CLOSED ? { ...footerStyles.gradientBtn, opacity: 0.5, cursor: "not-allowed", pointerEvents: "none" } : footerStyles.gradientBtn}
                 onMouseEnter={(e) => {
                   e.target.style.transform = 'scale(1.05)';
-                  e.target.style.boxShadow = '0 5px 15px rgba(255, 107, 53, 0.3)';
+                  e.target.style.boxShadow = '0 5px 15px rgba(184, 137, 46, 0.35)';
                 }}
                 onMouseLeave={(e) => {
                   e.target.style.transform = 'scale(1)';
@@ -243,24 +244,24 @@ const CompactFooter = () => {
                 <a 
                   href="mailto:info@kedarlingyatrinivas.com"
                   style={footerStyles.contactLink}
-                  onMouseEnter={(e) => e.target.style.color = '#ff6b35'}
-                  onMouseLeave={(e) => e.target.style.color = '#666'}
+                  onMouseEnter={(e) => e.target.style.color = '#D9B46A'}
+                  onMouseLeave={(e) => e.target.style.color = 'white'}
                 >
                   info@kedarlingyatrinivas.com
                 </a>
                 <a 
                   href="tel:+919960973828"
                   style={footerStyles.contactLink}
-                  onMouseEnter={(e) => e.target.style.color = '#ff6b35'}
-                  onMouseLeave={(e) => e.target.style.color = '#666'}
+                  onMouseEnter={(e) => e.target.style.color = '#D9B46A'}
+                  onMouseLeave={(e) => e.target.style.color = 'white'}
                 >
                     Satish Manager 
                 </a>
                 <a 
                   href="tel:+919960973828"
                   style={footerStyles.contactLink}
-                  onMouseEnter={(e) => e.target.style.color = '#ff6b35'}
-                  onMouseLeave={(e) => e.target.style.color = '#666'}
+                  onMouseEnter={(e) => e.target.style.color = '#D9B46A'}
+                  onMouseLeave={(e) => e.target.style.color = 'white'}
                 >
                   +91 99609 73828
                 </a>

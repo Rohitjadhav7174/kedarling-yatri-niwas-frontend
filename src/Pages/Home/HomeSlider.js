@@ -106,7 +106,7 @@ const StyledTextField = styled(TextField)(({ theme }) => ({
     
   },
   '& .MuiInputLabel-root.Mui-focused': {
-    color: '#fbbf24', // yellow-400
+    color: '#D9B46A',
   },
   '& .MuiOutlinedInput-root': {
     '& fieldset': {
@@ -116,7 +116,7 @@ const StyledTextField = styled(TextField)(({ theme }) => ({
       border: 'none',
     },
     '&.Mui-focused fieldset': {
-      border: '2px solid #d97706', // yellow-600
+      border: '2px solid #B8892E',
     },
   },
   '& .MuiInputBase-input': {
@@ -148,7 +148,7 @@ const StyledFormControl = styled(FormControl)(({ theme }) => ({
     letterSpacing: '0.05em',
   },
   '& .MuiInputLabel-root.Mui-focused': {
-    color: '#fbbf24',
+    color: '#D9B46A',
   },
   '& .MuiSelect-root': {
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
@@ -164,7 +164,7 @@ const StyledFormControl = styled(FormControl)(({ theme }) => ({
       border: 'none',
     },
     '&.Mui-focused fieldset': {
-      border: '2px solid #d97706',
+      border: '2px solid #B8892E',
     },
   },
   '& .MuiSelect-select': {
@@ -176,8 +176,8 @@ const StyledFormControl = styled(FormControl)(({ theme }) => ({
 }));
 
 const StyledButton = styled(Button)(({ theme }) => ({
-  backgroundColor: '#d97706', // yellow-600
-  color: 'black',
+  backgroundColor: '#B8892E',
+  color: '#fff',
   fontWeight: 600,
   fontSize: '0.875rem',
   textTransform: 'uppercase',
@@ -186,7 +186,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
   transition: 'all 0.3s ease',
   borderRadius: '4px',
   '&:hover': {
-    backgroundColor: '#b45309', // yellow-700
+    backgroundColor: '#8E6820',
     transform: 'translateY(-2px)',
     boxShadow: theme.shadows[4],
   },
@@ -533,12 +533,12 @@ const StyledButton = styled(Button)(({ theme }) => ({
             sx={{
               width: currentSlide === index ? '40px' : '12px',
               height: '4px',
-              backgroundColor: currentSlide === index ? '#d4af37' : 'rgba(255,255,255,0.5)',
+              backgroundColor: currentSlide === index ? '#D9B46A' : 'rgba(255,255,255,0.5)',
               borderRadius: '2px',
               cursor: 'pointer',
               transition: 'all 0.3s ease',
               '&:hover': {
-                backgroundColor: currentSlide === index ? '#d4af37' : 'rgba(255,255,255,0.8)',
+                backgroundColor: currentSlide === index ? '#D9B46A' : 'rgba(255,255,255,0.8)',
               },
             }}
           />
@@ -583,7 +583,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
               left: 0,
               width: '1px',
               height: '20px',
-              backgroundColor: '#d4af37',
+              backgroundColor: '#D9B46A',
               animation: 'scrollIndicator 2s ease-in-out infinite',
             },
           }}

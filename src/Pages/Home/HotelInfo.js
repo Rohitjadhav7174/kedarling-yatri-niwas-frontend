@@ -235,7 +235,17 @@ const HotelInfo = () => {
     const sections = document.querySelectorAll(".animate-section");
     sections.forEach((section) => observer.observe(section));
 
-    return () => observer.disconnect();
+    // Safety net: never leave a section hidden if the scroll event is missed.
+    const fallback = setTimeout(() => {
+      const all = {};
+      sections.forEach((section) => { all[section.id] = true; });
+      setIsVisible((prev) => ({ ...prev, ...all }));
+    }, 1500);
+
+    return () => {
+      clearTimeout(fallback);
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -246,7 +256,7 @@ const HotelInfo = () => {
         margin: "0 auto",
         padding: { xs: "0 16px", md: "0 32px" },
         fontFamily: "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif",
-        background: "linear-gradient(135deg, #fafbfc 0%, #f1f5f9 50%, #e2e8f0 100%)",
+        background: "#FAF7F2",
         minHeight: "100vh",
         position: "relative",
         overflowX: "hidden",
@@ -260,7 +270,7 @@ const HotelInfo = () => {
           position: "absolute",
           width: "300px",
           height: "300px",
-          background: "radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(167, 139, 250, 0.05) 70%, transparent 100%)",
+          background: "radial-gradient(circle, rgba(184, 137, 46, 0.10) 0%, rgba(217, 180, 106, 0.05) 70%, transparent 100%)",
           borderRadius: "50%",
           filter: "blur(60px)",
           zIndex: 0,
@@ -274,7 +284,7 @@ const HotelInfo = () => {
           position: "absolute",
           width: "250px",
           height: "250px",
-          background: "radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, rgba(147, 197, 253, 0.03) 70%, transparent 100%)",
+          background: "radial-gradient(circle, rgba(122, 28, 42, 0.05) 0%, rgba(158, 52, 69, 0.03) 70%, transparent 100%)",
           borderRadius: "50%",
           filter: "blur(50px)",
           zIndex: 0,
@@ -288,7 +298,7 @@ const HotelInfo = () => {
           position: "absolute",
           width: "200px",
           height: "200px",
-          background: "radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, rgba(196, 181, 253, 0.02) 70%, transparent 100%)",
+          background: "radial-gradient(circle, rgba(184, 137, 46, 0.06) 0%, rgba(217, 180, 106, 0.02) 70%, transparent 100%)",
           borderRadius: "50%",
           filter: "blur(40px)",
           zIndex: 0,
@@ -354,7 +364,7 @@ const HotelInfo = () => {
             flex: 1,
             maxWidth: { xs: "100%", lg: "650px" },
             padding: { xs: "32px 24px", md: "48px 40px" },
-            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%)",
+            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 247, 0.9) 100%)",
             borderRadius: "28px",
             boxShadow: "0 20px 50px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.04)",
             backdropFilter: "blur(20px)",
@@ -369,7 +379,7 @@ const HotelInfo = () => {
             sx={{
               fontSize: { xs: "1.8rem", md: "2.8rem", lg: "3.2rem" },
               fontWeight: 800,
-              color: "#1e293b",
+              color: "#561320",
               marginBottom: { xs: "20px", md: "28px" },
               lineHeight: "1.15",
               letterSpacing: "-0.01em",
@@ -448,7 +458,7 @@ const HotelInfo = () => {
             flex: 1,
             maxWidth: { xs: "100%", lg: "650px" },
             padding: { xs: "32px 24px", md: "48px 40px" },
-            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%)",
+            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 247, 0.9) 100%)",
             borderRadius: "28px",
             boxShadow: "0 20px 50px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.04)",
             backdropFilter: "blur(20px)",
@@ -463,7 +473,7 @@ const HotelInfo = () => {
             sx={{
               fontSize: { xs: "2rem", md: "3rem", lg: "3.5rem" },
               fontWeight: 900,
-              background: "linear-gradient(135deg, #1e293b 0%, #475569 50%, #334155 100%)",
+              background: "linear-gradient(135deg, #561320 0%, #7A1C2A 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
@@ -546,7 +556,7 @@ const HotelInfo = () => {
             flex: 1,
             maxWidth: { xs: "100%", lg: "650px" },
             padding: { xs: "32px 24px", md: "48px 40px" },
-            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%)",
+            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 247, 0.9) 100%)",
             borderRadius: "28px",
             boxShadow: "0 20px 50px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.04)",
             backdropFilter: "blur(20px)",
@@ -561,7 +571,7 @@ const HotelInfo = () => {
             sx={{
               fontSize: { xs: "1.8rem", md: "2.5rem", lg: "3rem" },
               fontWeight: 900,
-              background: "linear-gradient(135deg, #1e293b 0%, #475569 50%, #334155 100%)",
+              background: "linear-gradient(135deg, #561320 0%, #7A1C2A 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
@@ -646,7 +656,7 @@ const HotelInfo = () => {
       flex: 1,
       maxWidth: { xs: "100%", lg: "650px" },
       padding: { xs: "32px 24px", md: "48px 40px" },
-      background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%)",
+      background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 247, 0.9) 100%)",
       borderRadius: "28px",
       boxShadow: "0 20px 50px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.04)",
       backdropFilter: "blur(20px)",
@@ -661,7 +671,7 @@ const HotelInfo = () => {
       sx={{
         fontSize: { xs: "2rem", md: "3rem", lg: "3.5rem" },
         fontWeight: 900,
-        background: "linear-gradient(135deg, #1e293b 0%, #475569 50%, #334155 100%)",
+        background: "linear-gradient(135deg, #561320 0%, #7A1C2A 100%)",
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
         backgroundClip: "text",

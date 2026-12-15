@@ -139,7 +139,7 @@ const Rooms = () => {
                       component={Link}
                       to={room.link}
                       variant="contained"
-                      color="secondary"
+                      color="primary"
                       disabled={BOOKING_CLOSED}
                       fullWidth
                       size={isMobile ? "medium" : "large"}
