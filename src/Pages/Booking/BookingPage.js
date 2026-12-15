@@ -44,8 +44,6 @@ import {
   todayYMD,
   toYMD,
   validateStay,
-  bookingWhatsappLink,
-  openPendingWindow,
 } from './bookingUtils';
 
 const STEPS = ['Select rooms', 'Guest details', 'Review & pay'];
@@ -213,7 +211,6 @@ function BookingPage() {
   const submitBooking = async () => {
     setSubmitting(true);
     setSubmitError('');
-    const waWindow = openPendingWindow();
     try {
       const formData = new FormData();
       formData.append('customerName', guest.name.trim());
@@ -251,20 +248,9 @@ function BookingPage() {
         rooms: selectedRooms,
         paymentMethod: payment.method,
       };
-      // Send the booking details to the hotel on WhatsApp automatically (guest only taps Send).
-      let whatsappOpened = false;
-      if (waWindow && !waWindow.closed) {
-        try {
-          waWindow.location.href = bookingWhatsappLink(saved);
-          whatsappOpened = true;
-        } catch (e) {
-          whatsappOpened = false;
-        }
-      }
-      setBooking({ ...saved, whatsappOpened });
+      setBooking(saved);
       topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
-      if (waWindow && !waWindow.closed) waWindow.close();
       const message = error.response?.data?.message || error.response?.data?.error;
       if (error.response?.status === 409) {
         setSubmitError(message || 'Some of the selected rooms were just booked by someone else. Please choose again.');

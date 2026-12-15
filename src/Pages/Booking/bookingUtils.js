@@ -175,18 +175,3 @@ export const bookingWhatsappText = (booking) => {
 
 export const bookingWhatsappLink = (booking) =>
   `https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(bookingWhatsappText(booking))}`;
-
-// Open a tab straight from the click (so browsers don't block it); it is pointed at
-// WhatsApp once the booking is saved, or closed if the booking fails.
-export const openPendingWindow = () => {
-  try {
-    const win = window.open('', '_blank');
-    if (!win) return null;
-    win.document.write(
-      '<!doctype html><title>Opening WhatsApp…</title><body style="font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0;color:#6B0F1A;background:#FBF6EE"><p>Saving your booking and opening WhatsApp…</p></body>'
-    );
-    return win;
-  } catch (e) {
-    return null;
-  }
-};
