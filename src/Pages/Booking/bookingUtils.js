@@ -114,3 +114,15 @@ export const isValidPhone = (phone) => /^[6-9]\d{9}$/.test(normalisePhone(phone)
 export const isValidEmail = (email) => !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
 export const bookingReference = (id) => (id ? `KYN-${String(id).slice(-6).toUpperCase()}` : '');
+
+// UPI details shown with the payment QR code (read from the QR image in src/Assets/QR1.jpeg).
+export const UPI_ID = 'gpay-11245380150@okbizaxis';
+export const UPI_PAYEE_NAME = 'Kedarling Yatri Nivas';
+
+export const upiPayLink = (amount, note) =>
+  `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${Number(amount).toFixed(
+    2
+  )}&cu=INR${note ? `&tn=${encodeURIComponent(note)}` : ''}`;
+
+export const isMobileDevice = () =>
+  typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
