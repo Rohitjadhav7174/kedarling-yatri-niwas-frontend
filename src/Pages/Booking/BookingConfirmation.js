@@ -18,7 +18,7 @@ import {
   formatINR,
   HOTEL_PHONE_DISPLAY,
   HOTEL_PHONE_TEL,
-  HOTEL_WHATSAPP,
+  bookingWhatsappLink,
   normalisePhone,
   roomTypeInfo,
 } from './bookingUtils';
@@ -38,11 +38,7 @@ const Detail = ({ label, children }) => (
 function BookingConfirmation({ booking }) {
   const ref = bookingReference(booking.id);
   const nights = booking.nights;
-  const whatsappText = encodeURIComponent(
-    `Hello, I have made a booking at Kedarling Yatri Nivas.\nBooking ID: ${ref}\nName: ${booking.guest.name}\nStay: ${formatDate(
-      booking.stay.checkIn
-    )} to ${formatDate(booking.stay.checkOut)}`
-  );
+  const whatsappLink = bookingWhatsappLink(booking);
 
   return (
     <>
@@ -84,6 +80,42 @@ function BookingConfirmation({ booking }) {
                 label={booking.paymentMethod === 'online' ? 'UPI payment · verification pending' : 'Pay at hotel'}
               />
             </Stack>
+          </Box>
+
+          <Box
+            className="no-print"
+            sx={{
+              mb: 3,
+              p: { xs: 2, sm: 2.5 },
+              border: '1px solid #BFE5CC',
+              bgcolor: '#F1FBF4',
+              borderRadius: 1,
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: { xs: 'stretch', sm: 'center' },
+              gap: 2,
+            }}
+          >
+            <Box sx={{ flex: 1 }}>
+              <Typography fontWeight={600} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <WhatsApp sx={{ color: '#1FA855' }} /> Send booking details on WhatsApp
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                {booking.whatsappOpened
+                  ? 'WhatsApp has opened with your booking details. Just tap Send so our team can confirm quickly. If it did not open, use this button.'
+                  : 'Your booking details are ready in WhatsApp. Tap the button, then tap Send so our team can confirm quickly.'}
+              </Typography>
+            </Box>
+            <Button
+              variant="contained"
+              startIcon={<WhatsApp />}
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{ bgcolor: '#1FA855', flexShrink: 0, '&:hover': { bgcolor: '#178A45' } }}
+            >
+              Send on WhatsApp
+            </Button>
           </Box>
 
           <Divider />
@@ -134,17 +166,6 @@ function BookingConfirmation({ booking }) {
           >
             <Button fullWidth variant="contained" startIcon={<PrintOutlined />} onClick={() => window.print()}>
               Print / Save PDF
-            </Button>
-            <Button
-              fullWidth
-              variant="outlined"
-              color="success"
-              startIcon={<WhatsApp />}
-              href={`https://wa.me/${HOTEL_WHATSAPP}?text=${whatsappText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp us
             </Button>
             <Button fullWidth variant="outlined" startIcon={<PhoneOutlined />} href={HOTEL_PHONE_TEL}>
               Call hotel

@@ -126,3 +126,67 @@ export const upiPayLink = (amount, note) =>
 
 export const isMobileDevice = () =>
   typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
+// ---- WhatsApp booking message (no API: opens WhatsApp with the text ready to send) ----
+
+const PAYMENT_LABEL = {
+  online: 'UPI (paid online, please verify)',
+  cash: 'Pay at hotel',
+};
+
+export const bookingWhatsappText = (booking) => {
+  const { stay, guest, rooms = [] } = booking;
+  const counts = {};
+  rooms.forEach((r) => {
+    const name = roomTypeInfo(roomGroupKey(r)).name;
+    counts[name] = counts[name] || [];
+    counts[name].push(r.roomNumber);
+  });
+  const roomLines = Object.entries(counts).map(
+    ([name, numbers]) => `  • ${numbers.length} × ${name} (Room ${numbers.join(', ')})`
+  );
+  const guests = `${stay.adults} adult${stay.adults > 1 ? 's' : ''}${
+    stay.children ? `, ${stay.children} child${stay.children > 1 ? 'ren' : ''}` : ''
+  }`;
+  const lines = [
+    '*New booking – Kedarling Yatri Nivas*',
+    '',
+    `*Booking ID:* ${bookingReference(booking.id)}`,
+    `*Name:* ${guest.name.trim()}`,
+    `*Mobile:* +91 ${normalisePhone(guest.phone)}`,
+    guest.email ? `*Email:* ${guest.email.trim()}` : null,
+    '',
+    `*Check-in:* ${formatDate(stay.checkIn)}`,
+    `*Check-out:* ${formatDate(stay.checkOut)}`,
+    `*Nights:* ${booking.nights}`,
+    `*Guests:* ${guests}`,
+    '*Rooms:*',
+    ...roomLines,
+    '',
+    `*Total:* ${formatINR(booking.total)}`,
+    `*Payment:* ${PAYMENT_LABEL[booking.paymentMethod] || booking.paymentMethod}`,
+    guest.arrivalTime ? `*Arrival time:* ${guest.arrivalTime}` : null,
+    guest.specialRequests && guest.specialRequests.trim() ? `*Requests:* ${guest.specialRequests.trim()}` : null,
+    '',
+    'Please confirm my booking. Thank you!',
+  ];
+  return lines.filter((l) => l !== null).join('\n');
+};
+
+export const bookingWhatsappLink = (booking) =>
+  `https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(bookingWhatsappText(booking))}`;
+
+// Open a tab straight from the click (so browsers don't block it); it is pointed at
+// WhatsApp once the booking is saved, or closed if the booking fails.
+export const openPendingWindow = () => {
+  try {
+    const win = window.open('', '_blank');
+    if (!win) return null;
+    win.document.write(
+      '<!doctype html><title>Opening WhatsApp…</title><body style="font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0;color:#6B0F1A;background:#FBF6EE"><p>Saving your booking and opening WhatsApp…</p></body>'
+    );
+    return win;
+  } catch (e) {
+    return null;
+  }
+};
