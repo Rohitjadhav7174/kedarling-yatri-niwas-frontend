@@ -34,8 +34,12 @@ const HomeSlider = () => {
 
   const handleSubmit = () => {
     if (BOOKING_CLOSED) return;
-    console.log('Form submitted:', formData);
-    navigate('/HotelBookingForm'); // replace with your actual route
+    const params = new URLSearchParams();
+    if (formData.checkIn) params.set('checkIn', formData.checkIn);
+    if (formData.checkOut) params.set('checkOut', formData.checkOut);
+    params.set('adults', formData.adults);
+    params.set('children', formData.children);
+    navigate(`/HotelBookingForm?${params.toString()}`);
   };
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);

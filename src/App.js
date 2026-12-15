@@ -9,7 +9,7 @@
   import Contactus from "./Pages/Home/Contactus";
   import Gallery from "./Pages/Home/Gallery";
   import AddRoom from "./Pages/Home/AddRoom"
-  import HotelBookingForm from "./Pages/Home/BookingForm";
+  import HotelBookingForm from "./Pages/Booking/BookingPage";
   import AdminDashboard from "./Pages/Home/AdminDashboard";
   function App() {
 

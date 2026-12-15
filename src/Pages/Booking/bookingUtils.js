@@ -1,0 +1,116 @@
+// Shared constants and helpers for the booking flow.
+
+export const API_BASE_URL =
+  process.env.REACT_APP_API_URL || 'https://kedarling-yatri-niwas-backend.vercel.app';
+
+export const HOTEL_PHONE_DISPLAY = '+91 99609 73828';
+export const HOTEL_PHONE_TEL = 'tel:+919960973828';
+export const HOTEL_WHATSAPP = '919960973828';
+
+export const MAX_NIGHTS = 30;
+export const MAX_ROOMS_PER_TYPE = 5;
+
+// Presentation details for each room category + type the server returns.
+export const ROOM_TYPE_INFO = {
+  'Suite|AC': {
+    name: 'Suite – AC',
+    description: 'Spacious air-conditioned suite with a sofa seating area and mini bar.',
+    image: '/uploads/Suite8.jpeg',
+  },
+  'Suite|Non-AC': {
+    name: 'Suite – Non-AC',
+    description: 'Spacious suite with a sofa seating area and mini bar, cooled by fan.',
+    image: '/uploads/Suite6.jpeg',
+  },
+  'Standard|AC': {
+    name: 'Standard – AC',
+    description: 'Comfortable air-conditioned room with attached bathroom.',
+    image: '/uploads/g1.jpeg',
+  },
+  'Standard|Non-AC': {
+    name: 'Standard – Non-AC',
+    description: 'Comfortable room with attached bathroom, cooled by fan.',
+    image: '/uploads/g3.jpeg',
+  },
+  'Standard|General': {
+    name: 'General Room',
+    description: 'Budget-friendly room for up to 4 guests with shared bathroom.',
+    image: '/uploads/g4.jpeg',
+  },
+};
+
+export const roomGroupKey = (room) => `${room.roomCategory}|${room.type}`;
+
+export const roomTypeInfo = (key) =>
+  ROOM_TYPE_INFO[key] || {
+    name: key.replace('|', ' – '),
+    description: '',
+    image: '/uploads/g2.jpeg',
+  };
+
+// ---- Dates (kept as local "YYYY-MM-DD" strings to avoid timezone shifts) ----
+
+const pad = (n) => String(n).padStart(2, '0');
+
+export const toYMD = (date) => {
+  if (!date) return '';
+  if (typeof date === 'string') return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : toYMD(new Date(date));
+  if (Number.isNaN(date.getTime())) return '';
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+};
+
+export const fromYMD = (ymd) => {
+  if (!ymd) return null;
+  const [y, m, d] = ymd.split('-').map(Number);
+  return new Date(y, m - 1, d);
+};
+
+export const todayYMD = () => toYMD(new Date());
+
+export const addDaysYMD = (ymd, days) => {
+  const d = fromYMD(ymd);
+  d.setDate(d.getDate() + days);
+  return toYMD(d);
+};
+
+export const nightsBetween = (checkIn, checkOut) => {
+  if (!checkIn || !checkOut) return 0;
+  return Math.round((fromYMD(checkOut) - fromYMD(checkIn)) / 86400000);
+};
+
+export const formatDate = (ymd, opts = {}) =>
+  ymd
+    ? fromYMD(ymd).toLocaleDateString('en-IN', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        ...opts,
+      })
+    : '';
+
+export const formatINR = (amount) =>
+  `₹${Number(amount || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
+
+export const validateStay = ({ checkIn, checkOut, adults }) => {
+  if (!checkIn || !checkOut) return 'Please select check-in and check-out dates.';
+  if (checkIn < todayYMD()) return 'Check-in date cannot be in the past.';
+  const nights = nightsBetween(checkIn, checkOut);
+  if (nights < 1) return 'Check-out must be at least one day after check-in.';
+  if (nights > MAX_NIGHTS) return `Online bookings are limited to ${MAX_NIGHTS} nights. Please call us for longer stays.`;
+  if (!adults || adults < 1) return 'At least one adult is required.';
+  return '';
+};
+
+// Indian mobile number: optional +91 / 0 prefix, then 10 digits starting 6-9.
+export const normalisePhone = (phone) => {
+  const digits = (phone || '').replace(/\D/g, '');
+  const local = digits.length > 10 ? digits.slice(-10) : digits;
+  return local;
+};
+
+export const isValidPhone = (phone) => /^[6-9]\d{9}$/.test(normalisePhone(phone));
+
+export const isValidEmail = (email) => !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
+export const bookingReference = (id) => (id ? `KYN-${String(id).slice(-6).toUpperCase()}` : '');
