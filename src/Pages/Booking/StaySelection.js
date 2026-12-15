@@ -136,7 +136,7 @@ function RoomTypeCard({ group, quantity, onQuantityChange, nights }) {
 
         <Stack direction="row" flexWrap="wrap" useFlexGap spacing={0.75}>
           {group.amenities.map((a) => (
-            <Chip key={a} label={a} size="small" sx={{ bgcolor: '#F1EAE0' }} />
+            <Chip key={a} label={a} size="small" sx={{ bgcolor: '#F3EADB' }} />
           ))}
         </Stack>
 

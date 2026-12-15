@@ -145,7 +145,7 @@ const AboutUs = () => (
               variant="outlined"
               sx={{ borderRadius: 4, overflow: 'hidden', height: '100%', bgcolor: '#fff', textAlign: 'center' }}
             >
-              <Box sx={{ height: 110, background: 'linear-gradient(120deg, #561320, #7A1C2A)' }} />
+              <Box sx={{ height: 110, background: 'linear-gradient(120deg, #4A0A12, #6B0F1A)' }} />
               <Box
                 component="img"
                 src={p.img}

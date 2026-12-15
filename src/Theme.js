@@ -2,22 +2,22 @@ import { createTheme, alpha } from '@mui/material/styles';
 
 // Brand colours for Kedarling Yatri Nivas: deep maroon (from the logo), heritage gold, warm ivory.
 export const brand = {
-  maroon: '#7A1C2A',
-  maroonDark: '#561320',
-  maroonLight: '#9E3445',
-  gold: '#B8892E',
-  goldLight: '#D9B46A',
-  goldDark: '#8E6820',
-  ivory: '#FAF7F2',
-  sand: '#F1EAE0',
-  ink: '#2A1E1A',
-  muted: '#6E625B',
-  line: '#E7DED3',
-  footer: '#2A0E14',
+  maroon: '#6B0F1A',
+  maroonDark: '#4A0A12',
+  maroonLight: '#8C2430',
+  gold: '#C9973A',
+  goldLight: '#E0BE73',
+  goldDark: '#9C7322',
+  ivory: '#FBF6EE',
+  sand: '#F3EADB',
+  ink: '#221A17',
+  muted: '#6B5E57',
+  line: '#E8DDCC',
+  footer: '#1E0A0E',
 };
 
-const serif = '"Playfair Display", Georgia, "Times New Roman", serif';
-const sans = ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'].join(',');
+export const serif = '"Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif';
+export const sans = ['"Jost"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'].join(',');
 
 const theme = createTheme({
   palette: {
@@ -43,18 +43,19 @@ const theme = createTheme({
     },
     divider: brand.line,
   },
-  shape: { borderRadius: 5 },
+  shape: { borderRadius: 2 },
   typography: {
     fontFamily: sans,
-    h1: { fontFamily: serif, fontWeight: 600, fontSize: '2.5rem', lineHeight: 1.2 },
-    h2: { fontFamily: serif, fontWeight: 600, fontSize: '2rem', lineHeight: 1.25 },
-    h3: { fontFamily: serif, fontWeight: 600, fontSize: '1.75rem', lineHeight: 1.3 },
-    h4: { fontFamily: serif, fontWeight: 600, fontSize: '1.5rem', lineHeight: 1.35 },
-    h5: { fontWeight: 700 },
-    h6: { fontWeight: 700 },
-    overline: { fontWeight: 600, letterSpacing: '0.18em' },
-    button: { fontWeight: 600 },
-    body1: { fontSize: '1rem', lineHeight: 1.6 },
+    h1: { fontFamily: serif, fontWeight: 500, fontSize: '2.8rem', lineHeight: 1.1 },
+    h2: { fontFamily: serif, fontWeight: 500, fontSize: '2.3rem', lineHeight: 1.15 },
+    h3: { fontFamily: serif, fontWeight: 600, fontSize: '2rem', lineHeight: 1.2 },
+    h4: { fontFamily: serif, fontWeight: 600, fontSize: '1.7rem', lineHeight: 1.25 },
+    h5: { fontWeight: 500 },
+    h6: { fontWeight: 500, letterSpacing: '0.01em' },
+    overline: { fontWeight: 500, letterSpacing: '0.28em', fontSize: '0.74rem' },
+    button: { fontWeight: 500 },
+    body1: { fontSize: '1rem', lineHeight: 1.7 },
+    body2: { lineHeight: 1.6 },
   },
   components: {
     MuiCssBaseline: {
@@ -67,13 +68,16 @@ const theme = createTheme({
       defaultProps: { disableElevation: true },
       styleOverrides: {
         root: {
-          borderRadius: 8,
-          textTransform: 'none',
-          fontWeight: 600,
-          padding: '8px 22px',
+          borderRadius: 2,
+          textTransform: 'uppercase',
+          letterSpacing: '0.12em',
+          fontSize: '0.8rem',
+          fontWeight: 500,
+          padding: '10px 26px',
           transition: 'background-color .2s, box-shadow .2s, transform .2s',
         },
-        sizeLarge: { padding: '11px 28px', fontSize: '1rem' },
+        sizeLarge: { padding: '14px 34px', fontSize: '0.84rem' },
+        sizeSmall: { padding: '6px 16px', fontSize: '0.74rem' },
         containedPrimary: {
           '&:hover': { backgroundColor: brand.maroonDark, boxShadow: `0 6px 16px ${alpha(brand.maroon, 0.25)}` },
         },
@@ -81,20 +85,20 @@ const theme = createTheme({
           color: '#fff',
           '&:hover': { backgroundColor: brand.goldDark },
         },
-        outlined: { borderWidth: 1.5, '&:hover': { borderWidth: 1.5 } },
+        outlined: { borderWidth: 1, '&:hover': { borderWidth: 1 } },
       },
     },
     MuiPaper: {
       styleOverrides: {
         outlined: { borderColor: brand.line },
-        rounded: { borderRadius: 14 },
+        rounded: { borderRadius: 4 },
       },
     },
     MuiCard: {
       styleOverrides: {
         root: {
-          borderRadius: 14,
-          boxShadow: '0 4px 20px rgba(42, 30, 26, 0.06)',
+          borderRadius: 4,
+          boxShadow: '0 4px 20px rgba(34, 26, 23, 0.06)',
           transition: 'all 0.3s ease',
         },
       },
@@ -132,7 +136,7 @@ const theme = createTheme({
       },
     },
     MuiAlert: {
-      styleOverrides: { root: { borderRadius: 10 } },
+      styleOverrides: { root: { borderRadius: 4 } },
     },
     MuiAccordion: {
       styleOverrides: { root: { borderColor: brand.line } },

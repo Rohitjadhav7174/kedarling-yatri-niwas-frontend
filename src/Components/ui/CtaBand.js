@@ -1,58 +1,58 @@
 import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Button, Stack, Typography } from '@mui/material';
-import { PhoneOutlined, EventAvailableOutlined } from '@mui/icons-material';
+import { PhoneOutlined } from '@mui/icons-material';
 import { SITE } from '../../siteConfig';
 import { BOOKING_CLOSED, BOOKING_CLOSED_LABEL } from '../../bookingConfig';
+import { Ornament } from './SectionHeading';
+import Rankala from '../../Assets/Rankala.png';
 
-function CtaBand({ title = 'Plan your stay near Shri Mahalaxmi Temple', subtitle = 'Comfortable AC and Non-AC rooms in the heart of Kolhapur. Book online or call us — we are happy to help.' }) {
+// Full-width photo banner with a centred call to action.
+function CtaBand({
+  image = Rankala,
+  title = 'Plan your stay near Shri Mahalaxmi Temple',
+  subtitle = 'Comfortable AC and Non-AC rooms in the heart of Kolhapur. Book online or call us, we are happy to help.',
+}) {
   return (
     <Box
       sx={{
         position: 'relative',
-        overflow: 'hidden',
-        background: 'linear-gradient(120deg, #561320 0%, #7A1C2A 60%, #8E2A38 100%)',
         color: '#fff',
-        px: { xs: 2, sm: 3, md: 5 },
-        py: { xs: 6, md: 8 },
-        '&::after': {
+        textAlign: 'center',
+        backgroundImage: `url(${image})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: { md: 'fixed' },
+        px: { xs: 3, md: 5 },
+        py: { xs: 9, md: 14 },
+        '&::before': {
           content: '""',
           position: 'absolute',
-          right: -120,
-          top: -120,
-          width: 380,
-          height: 380,
-          borderRadius: '50%',
-          border: '40px solid rgba(217,180,106,0.12)',
+          inset: 0,
+          background: 'linear-gradient(180deg, rgba(74,10,18,0.82) 0%, rgba(30,10,14,0.88) 100%)',
         },
       }}
     >
-      <Stack
-        direction={{ xs: 'column', md: 'row' }}
-        spacing={3}
-        alignItems={{ xs: 'flex-start', md: 'center' }}
-        justifyContent="space-between"
-        sx={{ position: 'relative', zIndex: 1 }}
-      >
-        <Box sx={{ maxWidth: 720 }}>
-          <Typography variant="overline" sx={{ color: 'secondary.light' }}>
-            Kedarling Yatri Nivas
-          </Typography>
-          <Typography variant="h2" sx={{ color: '#fff', fontSize: { xs: '1.8rem', md: '2.4rem' }, mt: 0.5 }}>
-            {title}
-          </Typography>
-          <Typography sx={{ mt: 1.5, color: 'rgba(255,255,255,0.85)' }}>{subtitle}</Typography>
-        </Box>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ width: { xs: '100%', md: 'auto' }, flexShrink: 0 }}>
+      <Box sx={{ position: 'relative', maxWidth: 760, mx: 'auto' }}>
+        <Typography variant="overline" sx={{ color: 'secondary.light', display: 'block', mb: 1.5 }}>
+          Kedarling Yatri Nivas · Kolhapur
+        </Typography>
+        <Typography variant="h2" sx={{ color: '#fff', fontSize: { xs: '2.2rem', md: '3.3rem' } }}>
+          {title}
+        </Typography>
+        <Ornament light sx={{ my: 3 }} />
+        <Typography sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 300, fontSize: { md: '1.1rem' }, mb: 4.5 }}>
+          {subtitle}
+        </Typography>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
           <Button
             component={RouterLink}
             to="/HotelBookingForm"
             variant="contained"
             color="secondary"
             size="large"
-            startIcon={<EventAvailableOutlined />}
             disabled={BOOKING_CLOSED}
-            sx={{ '&.Mui-disabled': { bgcolor: 'rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.75)' } }}
+            sx={{ '&.Mui-disabled': { bgcolor: 'rgba(255,255,255,0.14)', color: 'rgba(255,255,255,0.8)' } }}
           >
             {BOOKING_CLOSED ? BOOKING_CLOSED_LABEL : 'Book your stay'}
           </Button>
@@ -61,12 +61,12 @@ function CtaBand({ title = 'Plan your stay near Shri Mahalaxmi Temple', subtitle
             variant="outlined"
             size="large"
             startIcon={<PhoneOutlined />}
-            sx={{ color: '#fff', borderColor: 'rgba(255,255,255,0.6)', '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.08)' } }}
+            sx={{ color: '#fff', borderColor: 'rgba(255,255,255,0.55)', '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.08)' } }}
           >
             {SITE.phoneDisplay}
           </Button>
         </Stack>
-      </Stack>
+      </Box>
     </Box>
   );
 }

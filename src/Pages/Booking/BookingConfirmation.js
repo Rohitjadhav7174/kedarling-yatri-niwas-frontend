@@ -61,8 +61,8 @@ function BookingConfirmation({ booking }) {
         variant="outlined"
         sx={{ borderRadius: 3, overflow: 'hidden', maxWidth: 720, mx: 'auto' }}
       >
-        <Box sx={{ background: 'linear-gradient(135deg, #7A1C2A 0%, #561320 100%)', color: 'common.white', textAlign: 'center', py: { xs: 3, sm: 4 }, px: 2 }}>
-          <CheckCircle sx={{ fontSize: 56, color: '#D9B46A' }} />
+        <Box sx={{ background: 'linear-gradient(135deg, #6B0F1A 0%, #4A0A12 100%)', color: 'common.white', textAlign: 'center', py: { xs: 3, sm: 4 }, px: 2 }}>
+          <CheckCircle sx={{ fontSize: 56, color: '#E0BE73' }} />
           <Typography variant="h4" sx={{ mt: 1 }}>
             Booking received!
           </Typography>

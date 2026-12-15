@@ -76,7 +76,7 @@ function PhotoTile({ photo, onClick }) {
         sx={{
           position: 'absolute',
           inset: 0,
-          bgcolor: 'rgba(42,14,20,0.55)',
+          bgcolor: 'rgba(30,10,14,0.55)',
           color: '#fff',
           display: 'flex',
           flexDirection: 'column',

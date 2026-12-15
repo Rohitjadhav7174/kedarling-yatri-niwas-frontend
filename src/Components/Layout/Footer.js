@@ -25,12 +25,12 @@ const link = { ...text, textDecoration: 'none', '&:hover': { color: 'secondary.l
 
 function Footer() {
   return (
-    <Box component="footer" sx={{ bgcolor: '#2A0E14', color: '#fff', position: 'relative' }}>
-      <Box sx={{ height: 3, background: 'linear-gradient(90deg, #8E6820, #D9B46A, #8E6820)' }} />
+    <Box component="footer" sx={{ bgcolor: '#1E0A0E', color: '#fff', position: 'relative' }}>
+      <Box sx={{ height: 3, background: 'linear-gradient(90deg, #9C7322, #E0BE73, #9C7322)' }} />
       <Box sx={{ px: { xs: 2, sm: 3, md: 5 }, pt: { xs: 6, md: 8 }, pb: 4 }}>
         <Grid container spacing={{ xs: 4, md: 6 }}>
           <Grid item xs={12} md={4}>
-            <Typography sx={{ fontFamily: '"Playfair Display", serif', fontSize: 26, fontWeight: 600, color: '#fff' }}>
+            <Typography sx={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: 26, fontWeight: 600, color: '#fff' }}>
               {SITE.name}
             </Typography>
             <Typography sx={{ color: 'secondary.light', fontSize: 13, letterSpacing: '0.14em', textTransform: 'uppercase', mt: 0.5 }}>

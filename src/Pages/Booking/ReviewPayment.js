@@ -94,7 +94,7 @@ function PaymentOption({ value, selected, onSelect, icon, title, subtitle }) {
         gap: 1.5,
         border: 2,
         borderColor: selected ? 'primary.main' : 'divider',
-        bgcolor: selected ? 'rgba(122, 28, 42, 0.035)' : 'background.paper',
+        bgcolor: selected ? 'rgba(107,15,26, 0.035)' : 'background.paper',
         transition: 'border-color .2s, background-color .2s',
         '&:hover': { borderColor: selected ? 'primary.main' : 'secondary.light' },
         '&:focus-visible': { outline: '2px solid', outlineColor: 'secondary.main', outlineOffset: 2 },
@@ -109,7 +109,7 @@ function PaymentOption({ value, selected, onSelect, icon, title, subtitle }) {
           flexShrink: 0,
           display: 'grid',
           placeItems: 'center',
-          bgcolor: selected ? 'primary.main' : '#F1EAE0',
+          bgcolor: selected ? 'primary.main' : '#F3EADB',
           color: selected ? '#fff' : 'primary.main',
           transition: 'all .2s',
         }}
@@ -391,7 +391,7 @@ function ReviewPayment({
                     cursor: 'pointer',
                     textAlign: 'center',
                     transition: 'border-color .2s, background-color .2s',
-                    '&:hover': { borderColor: 'primary.main', bgcolor: 'rgba(122, 28, 42, 0.02)' },
+                    '&:hover': { borderColor: 'primary.main', bgcolor: 'rgba(107,15,26, 0.02)' },
                   }}
                 >
                   <CloudUploadOutlined color="primary" />

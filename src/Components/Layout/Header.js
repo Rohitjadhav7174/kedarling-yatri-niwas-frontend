@@ -42,7 +42,7 @@ function TopBar() {
         display: { xs: 'none', md: 'flex' },
         justifyContent: 'space-between',
         alignItems: 'center',
-        bgcolor: '#2A0E14',
+        bgcolor: '#1E0A0E',
         px: { md: 5 },
         py: 0.75,
       }}
@@ -167,7 +167,7 @@ function Header() {
                 sx={{
                   borderRadius: 2,
                   mb: 0.5,
-                  '&.Mui-selected': { bgcolor: 'rgba(122,28,42,0.07)', color: 'primary.main' },
+                  '&.Mui-selected': { bgcolor: 'rgba(107,15,26,0.07)', color: 'primary.main' },
                 }}
               >
                 <ListItemText primary={link.label} primaryTypographyProps={{ fontWeight: active ? 700 : 500 }} />
