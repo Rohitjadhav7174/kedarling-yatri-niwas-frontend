@@ -55,7 +55,7 @@ function Header() {
         borderBottom: '1px solid rgba(0,0,0,0.1)',
       }}
     >
-      <Container maxWidth="xl">
+      <Container maxWidth={false} sx={{ px: { xs: 2, sm: 3, md: 5 } }}>
         <Toolbar sx={{ justifyContent: "space-between" }}>
           {/* Logo */}
           <motion.div

@@ -252,9 +252,8 @@ const HotelInfo = () => {
     <Box
       sx={{
         width: "100%",
-        maxWidth: "1600px",
         margin: "0 auto",
-        padding: { xs: "0 16px", md: "0 32px" },
+        padding: { xs: "0 16px", md: "0 40px" },
         fontFamily: "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif",
         background: "#FAF7F2",
         minHeight: "100vh",
@@ -330,7 +329,7 @@ const HotelInfo = () => {
         <Box
           sx={{
             flex: 1,
-            maxWidth: { xs: "100%", lg: "600px" },
+            maxWidth: { xs: "100%", lg: "none" },
             position: "relative",
             transform: isVisible["section-1"] ? "translateY(0) scale(1)" : "translateY(30px) scale(0.95)",
             opacity: isVisible["section-1"] ? 1 : 0,
@@ -344,7 +343,7 @@ const HotelInfo = () => {
 
             sx={{
               width: "100%",
-              height: { xs: "280px", md: "420px" },
+              height: { xs: "280px", md: "420px", xl: "520px" },
               objectFit: "cover",
               borderRadius: "24px",
               boxShadow: "0 25px 60px rgba(0, 0, 0, 0.12), 0 10px 30px rgba(0, 0, 0, 0.08)",
@@ -362,7 +361,7 @@ const HotelInfo = () => {
         <Box
           sx={{
             flex: 1,
-            maxWidth: { xs: "100%", lg: "650px" },
+            maxWidth: { xs: "100%", lg: "none" },
             padding: { xs: "32px 24px", md: "48px 40px" },
             background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 247, 0.9) 100%)",
             borderRadius: "28px",
@@ -425,7 +424,7 @@ const HotelInfo = () => {
         <Box
           sx={{
             flex: 1,
-            maxWidth: { xs: "100%", lg: "600px" },
+            maxWidth: { xs: "100%", lg: "none" },
             position: "relative",
             transform: isVisible["section-2"] ? "translateY(0) scale(1)" : "translateY(30px) scale(0.95)",
             opacity: isVisible["section-2"] ? 1 : 0,
@@ -438,7 +437,7 @@ const HotelInfo = () => {
             alt="Our Heritage"
             sx={{
               width: "100%",
-              height: { xs: "280px", md: "420px" },
+              height: { xs: "280px", md: "420px", xl: "520px" },
               objectFit: "cover",
               borderRadius: "24px",
               boxShadow: "0 25px 60px rgba(0, 0, 0, 0.12), 0 10px 30px rgba(0, 0, 0, 0.08)",
@@ -456,7 +455,7 @@ const HotelInfo = () => {
         <Box
           sx={{
             flex: 1,
-            maxWidth: { xs: "100%", lg: "650px" },
+            maxWidth: { xs: "100%", lg: "none" },
             padding: { xs: "32px 24px", md: "48px 40px" },
             background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 247, 0.9) 100%)",
             borderRadius: "28px",
@@ -523,7 +522,7 @@ const HotelInfo = () => {
         <Box
           sx={{
             flex: 1,
-            maxWidth: { xs: "100%", lg: "600px" },
+            maxWidth: { xs: "100%", lg: "none" },
             position: "relative",
             transform: isVisible["section-3"] ? "translateY(0) scale(1)" : "translateY(30px) scale(0.95)",
             opacity: isVisible["section-3"] ? 1 : 0,
@@ -536,7 +535,7 @@ const HotelInfo = () => {
             alt="Rankala Lake Serenity"
             sx={{
               width: "100%",
-              height: { xs: "280px", md: "420px" },
+              height: { xs: "280px", md: "420px", xl: "520px" },
               objectFit: "cover",
               borderRadius: "24px",
               boxShadow: "0 25px 60px rgba(0, 0, 0, 0.12), 0 10px 30px rgba(0, 0, 0, 0.08)",
@@ -554,7 +553,7 @@ const HotelInfo = () => {
         <Box
           sx={{
             flex: 1,
-            maxWidth: { xs: "100%", lg: "650px" },
+            maxWidth: { xs: "100%", lg: "none" },
             padding: { xs: "32px 24px", md: "48px 40px" },
             background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 247, 0.9) 100%)",
             borderRadius: "28px",
@@ -622,7 +621,7 @@ const HotelInfo = () => {
   <Box
     sx={{
       flex: 1,
-      maxWidth: { xs: "100%", lg: "600px" },
+      maxWidth: { xs: "100%", lg: "none" },
       position: "relative",
       transform: isVisible["section-4"] ? "translateY(0) scale(1)" : "translateY(30px) scale(0.95)",
       opacity: isVisible["section-4"] ? 1 : 0,
@@ -636,7 +635,7 @@ const HotelInfo = () => {
 
       sx={{
         width: "100%",
-        height: { xs: "280px", md: "420px" },
+        height: { xs: "280px", md: "420px", xl: "520px" },
         objectFit: "cover",
         borderRadius: "24px",
         boxShadow: "0 25px 60px rgba(0, 0, 0, 0.12), 0 10px 30px rgba(0, 0, 0, 0.08)",
@@ -654,7 +653,7 @@ const HotelInfo = () => {
   <Box
     sx={{
       flex: 1,
-      maxWidth: { xs: "100%", lg: "650px" },
+      maxWidth: { xs: "100%", lg: "none" },
       padding: { xs: "32px 24px", md: "48px 40px" },
       background: "linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 247, 0.9) 100%)",
       borderRadius: "28px",

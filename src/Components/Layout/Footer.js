@@ -61,9 +61,9 @@ const CompactFooter = () => {
       }
     },
     container: {
-      maxWidth: '1200px',
-      margin: '0 auto',
-      padding: '0 2rem',
+      width: '100%',
+      boxSizing: 'border-box',
+      padding: '0 clamp(16px, 3vw, 40px)',
     },
     content: {
       display: 'grid',

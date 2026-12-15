@@ -53,7 +53,7 @@ const Rooms = () => {
 
   return (
     <Box sx={{ py: 8, backgroundColor: theme.palette.background.default }}>
-      <Container maxWidth="lg">
+      <Container maxWidth={false} sx={{ px: { xs: 2, sm: 3, md: 5 } }}>
         <Typography
           variant="h3"
           align="center"

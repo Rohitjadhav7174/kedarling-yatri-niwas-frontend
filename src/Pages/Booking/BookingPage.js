@@ -327,7 +327,7 @@ function BookingPage() {
   } else {
     content = (
       <Grid container spacing={{ xs: 2, md: 4 }} alignItems="flex-start">
-        <Grid item xs={12} md={8}>
+        <Grid item xs={12} md={8} xl={9}>
           {!isDesktop && selectedRooms.length > 0 && (
             <Accordion disableGutters variant="outlined" sx={{ borderRadius: 3, mb: 2, '&:before': { display: 'none' } }}>
               <AccordionSummary expandIcon={<ExpandMore />}>
@@ -429,7 +429,7 @@ function BookingPage() {
         </Grid>
 
         {isDesktop && (
-          <Grid item md={4} sx={{ position: 'sticky', top: 88 }}>
+          <Grid item md={4} xl={3} sx={{ position: 'sticky', top: 88 }}>
             <BookingSummary stay={stay} nights={nights} selectedRooms={selectedRooms} total={total}>
               {continueButton}
             </BookingSummary>
@@ -447,7 +447,7 @@ function BookingPage() {
       <Header />
       <Box sx={{ bgcolor: 'background.default', minHeight: '80vh', pb: { xs: 4, md: 8 } }}>
         <Box ref={topRef} sx={{ bgcolor: 'background.paper', borderBottom: 1, borderColor: 'divider', mb: { xs: 2, md: 4 }, scrollMarginTop: 72 }}>
-          <Container maxWidth="lg" sx={{ py: { xs: 2.5, md: 4 } }}>
+          <Container maxWidth={false} sx={{ py: { xs: 2.5, md: 4 }, px: { xs: 2, sm: 3, md: 5 } }}>
             <Typography variant="overline" color="secondary.dark">
               Kedarling Yatri Nivas · Kolhapur
             </Typography>
@@ -465,7 +465,7 @@ function BookingPage() {
             )}
           </Container>
         </Box>
-        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
+        <Container maxWidth={false} sx={{ px: { xs: 2, sm: 3, md: 5 } }}>
           {content}
         </Container>
       </Box>

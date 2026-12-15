@@ -100,7 +100,7 @@ function RoomTypeCard({ group, quantity, onQuantityChange, nights }) {
         image={info.image}
         alt={info.name}
         sx={{
-          width: { xs: '100%', sm: 220 },
+          width: { xs: '100%', sm: 220, lg: 280, xl: 320 },
           height: { xs: 180, sm: 'auto' },
           minHeight: { sm: 190 },
           objectFit: 'cover',

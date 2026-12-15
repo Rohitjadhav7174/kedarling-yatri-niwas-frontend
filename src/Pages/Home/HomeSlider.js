@@ -67,7 +67,6 @@ const HomeSlider = () => {
   border: '1px solid rgba(255, 255, 255, 0.2)',
   borderRadius: '8px',
   padding: theme.spacing(3, 2),
-  maxWidth: '1200px',
   margin: '0 auto',
   width: '100%',
   boxSizing: 'border-box',
@@ -264,13 +263,13 @@ const StyledButton = styled(Button)(({ theme }) => ({
 
       {/* Content Overlay */}
       <Container
-        maxWidth="lg"
+        maxWidth={false}
         sx={{
           position: 'relative',
           flex: 1,
           minHeight: { xs: '60vh', md: 'auto' },
           py: { xs: 6, md: 0 },
-          px: { xs: 7, sm: 9, md: 3 },
+          px: { xs: 7, sm: 9, md: 12 },
           display: 'flex',
           alignItems: 'center',
           justifyContent: { xs: 'center', md: 'flex-start' },
@@ -350,7 +349,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
         left: { md: '50%' },
         transform: { md: 'translateX(-50%)' },
         width: '100%',
-        maxWidth: { xs: '100%', md: '92%', lg: '1200px' },
+        maxWidth: { xs: '100%', md: 'calc(100% - 80px)' },
         mx: { xs: 'auto', md: 0 },
         mb: { xs: 8, md: 0 },
         zIndex: 10,
