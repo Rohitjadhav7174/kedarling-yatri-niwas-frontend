@@ -305,6 +305,20 @@ function BookingPage() {
   const continueLabel =
     step === 2 ? (submitting ? 'Confirming…' : `Confirm booking · ${formatINR(total)}`) : 'Continue';
 
+  const continueButton = (
+    <Button
+      variant="contained"
+      size="large"
+      fullWidth={isDesktop}
+      onClick={handleContinue}
+      disabled={submitting}
+      endIcon={submitting ? <CircularProgress size={18} color="inherit" /> : step < 2 ? <ArrowForward /> : null}
+      sx={{ px: { xs: 2.5, sm: 4 }, py: 1.25, fontWeight: 700, whiteSpace: 'nowrap' }}
+    >
+      {continueLabel}
+    </Button>
+  );
+
   let content;
   if (BOOKING_CLOSED) {
     content = <ClosedNotice />;
@@ -369,7 +383,9 @@ function BookingPage() {
             />
           )}
 
-          {/* Navigation: sticks to the bottom of the screen on phones */}
+          {/* Navigation: sticks to the bottom of the screen on phones.
+              On desktop the Continue button sits under the total in the sidebar. */}
+          {(!isDesktop || step > 0) && (
           <Paper
             elevation={isDesktop ? 0 : 8}
             sx={{
@@ -407,22 +423,16 @@ function BookingPage() {
               )
             )}
             <Box sx={{ flex: 1 }} />
-            <Button
-              variant="contained"
-              size="large"
-              onClick={handleContinue}
-              disabled={submitting}
-              endIcon={submitting ? <CircularProgress size={18} color="inherit" /> : step < 2 ? <ArrowForward /> : null}
-              sx={{ px: { xs: 2.5, sm: 4 }, py: 1.25, fontWeight: 700, whiteSpace: 'nowrap' }}
-            >
-              {continueLabel}
-            </Button>
+            {!isDesktop && continueButton}
           </Paper>
+          )}
         </Grid>
 
         {isDesktop && (
           <Grid item md={4} sx={{ position: 'sticky', top: 88 }}>
-            {summary}
+            <BookingSummary stay={stay} nights={nights} selectedRooms={selectedRooms} total={total}>
+              {continueButton}
+            </BookingSummary>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 2, px: 1, '& a': { color: 'primary.main', fontWeight: 600 } }}>
               Need help? Call <a href={HOTEL_PHONE_TEL}>{HOTEL_PHONE_DISPLAY}</a>
             </Typography>
