@@ -7,7 +7,7 @@ import SectionHeading from '../../Components/ui/SectionHeading';
 import CtaBand from '../../Components/ui/CtaBand';
 import { AttractionCard } from './HomeSections';
 import { ATTRACTIONS, HOTEL_PHOTOS } from '../../data/attractions';
-import heroImage from '../../Assets/palace.jpeg';
+import heroImage from './home.png';
 
 const px = { xs: 2, sm: 3, md: 5 };
 

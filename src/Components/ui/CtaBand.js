@@ -19,7 +19,7 @@ function CtaBand({
         position: 'relative',
         color: '#fff',
         textAlign: 'center',
-        backgroundImage: `url(${image})`,
+        backgroundImage: `url("${image}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: { md: 'fixed' },

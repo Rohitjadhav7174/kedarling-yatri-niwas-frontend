@@ -1,4 +1,4 @@
-import rankala from '../Assets/rankala.jpeg';
+import rankala from '../Assets/Rankala.png';
 import mahalaxmi from '../Assets/mahalaxmi.jpeg';
 import panhala from '../Assets/panhala.jpeg';
 import jyotiba from '../Assets/jyotiba.jpeg';

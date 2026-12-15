@@ -10,7 +10,7 @@ import {
 import Layout from '../../Components/Layout/Layout';
 import PageHero from '../../Components/ui/PageHero';
 import SectionHeading from '../../Components/ui/SectionHeading';
-import heroImage from '../../Assets/mahalaxmi.jpeg';
+import heroImage from '../../Assets/Urban Harmony at Sunset (2).png';
 import { SITE, whatsappLink } from '../../siteConfig';
 
 const px = { xs: 2, sm: 3, md: 5 };

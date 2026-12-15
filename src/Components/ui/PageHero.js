@@ -15,7 +15,7 @@ function PageHero({ image, title, subtitle, crumb }) {
         justifyContent: 'center',
         textAlign: 'center',
         color: '#fff',
-        backgroundImage: `url(${image})`,
+        backgroundImage: `url("${image}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         '&::before': {
