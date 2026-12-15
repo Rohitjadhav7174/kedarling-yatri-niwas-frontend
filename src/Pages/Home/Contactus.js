@@ -1,97 +1,213 @@
-import React from "react";
-import Header from '../../Components/Layout/Header';
-import Footer from '../../Components/Layout/Footer';
+import React, { useState } from 'react';
+import { Box, Button, Grid, Paper, Stack, TextField, Typography } from '@mui/material';
 import {
-    Box,
-    Grid,
-    Typography,
-    TextField,
-    Button,
-    Paper,
-} from "@mui/material";
+  PhoneOutlined,
+  MailOutline,
+  PlaceOutlined,
+  DirectionsOutlined,
+  WhatsApp,
+} from '@mui/icons-material';
+import Layout from '../../Components/Layout/Layout';
+import PageHero from '../../Components/ui/PageHero';
+import SectionHeading from '../../Components/ui/SectionHeading';
+import heroImage from '../../Assets/mahalaxmi.jpeg';
+import { SITE, whatsappLink } from '../../siteConfig';
+
+const px = { xs: 2, sm: 3, md: 5 };
+
+function ContactCard({ icon, title, lines, action, href }) {
+  return (
+    <Paper
+      variant="outlined"
+      sx={{
+        p: { xs: 3, md: 3.5 },
+        flex: 1,
+        borderRadius: 4,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1,
+        transition: 'all .3s',
+        '&:hover': { borderColor: 'secondary.light', boxShadow: '0 16px 32px rgba(42,30,26,0.08)' },
+      }}
+    >
+      <Box
+        sx={{
+          width: 56,
+          height: 56,
+          borderRadius: '50%',
+          display: 'grid',
+          placeItems: 'center',
+          bgcolor: 'primary.main',
+          color: 'secondary.light',
+          mb: 1,
+        }}
+      >
+        {icon}
+      </Box>
+      <Typography variant="h6">{title}</Typography>
+      {lines.map((l) => (
+        <Typography key={l} color="text.secondary" sx={{ wordBreak: 'break-word' }}>
+          {l}
+        </Typography>
+      ))}
+      <Box sx={{ mt: 'auto', pt: 1.5 }}>
+        <Button
+          href={href}
+          target={href.startsWith('http') ? '_blank' : undefined}
+          rel="noopener noreferrer"
+          variant="text"
+          sx={{ px: 0, fontWeight: 700 }}
+        >
+          {action} →
+        </Button>
+      </Box>
+    </Paper>
+  );
+}
 
 const Contactus = () => {
-    return (
-        <>
-            <Header />
-            <Box sx={{ padding: 4, backgroundColor: "#f5f5f5", minHeight: "100vh" }}>
-                <Typography variant="h4" gutterBottom align="center">
-                    Contact Us
+  const [form, setForm] = useState({ name: '', phone: '', message: '' });
+  const [showErrors, setShowErrors] = useState(false);
+  const errors = {
+    name: !form.name.trim() ? 'Please enter your name.' : '',
+    message: !form.message.trim() ? 'Please write your message.' : '',
+  };
+
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (errors.name || errors.message) {
+      setShowErrors(true);
+      return;
+    }
+    const text = `Hello, I am ${form.name.trim()}${form.phone.trim() ? ` (${form.phone.trim()})` : ''}.\n\n${form.message.trim()}`;
+    window.open(whatsappLink(text), '_blank', 'noopener');
+  };
+
+  return (
+    <Layout>
+      <PageHero
+        image={heroImage}
+        title="Contact Us"
+        subtitle="We are happy to help with bookings, directions or any questions about your stay."
+      />
+
+      <Box sx={{ px, py: { xs: 6, md: 9 }, bgcolor: 'background.default' }}>
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={4} sx={{ display: 'flex' }}>
+            <ContactCard
+              icon={<PhoneOutlined />}
+              title="Call us"
+              lines={[SITE.phoneDisplay, SITE.manager]}
+              action="Call now"
+              href={SITE.phoneTel}
+            />
+          </Grid>
+          <Grid item xs={12} md={4} sx={{ display: 'flex' }}>
+            <ContactCard
+              icon={<MailOutline />}
+              title="Email us"
+              lines={[SITE.email, 'We reply as soon as possible']}
+              action="Send an email"
+              href={`mailto:${SITE.email}`}
+            />
+          </Grid>
+          <Grid item xs={12} md={4} sx={{ display: 'flex' }}>
+            <ContactCard
+              icon={<PlaceOutlined />}
+              title="Visit us"
+              lines={[SITE.addressLines.join(', ')]}
+              action="Get directions"
+              href={SITE.directions}
+            />
+          </Grid>
+        </Grid>
+
+        <Box sx={{ pt: { xs: 4, md: 6 } }}>
+        <Grid container spacing={4} alignItems="stretch">
+          <Grid item xs={12} md={7} sx={{ display: 'flex' }}>
+            <Paper variant="outlined" sx={{ borderRadius: 4, overflow: 'hidden', flex: 1, minHeight: { xs: 380, md: 0 }, display: 'flex', flexDirection: 'column' }}>
+              <Box
+                component="iframe"
+                title="Kedarling Yatri Nivas location"
+                src={SITE.mapEmbed}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                sx={{ border: 0, width: '100%', flex: 1, minHeight: { xs: 320, md: 460 }, display: 'block' }}
+              />
+              <Stack
+                direction={{ xs: 'column', sm: 'row' }}
+                spacing={2}
+                alignItems={{ xs: 'stretch', sm: 'center' }}
+                justifyContent="space-between"
+                sx={{ p: 2.5, bgcolor: '#fff' }}
+              >
+                <Box>
+                  <Typography fontWeight={700}>{SITE.name}</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {SITE.addressLines.join(', ')}
+                  </Typography>
+                </Box>
+                <Button
+                  variant="contained"
+                  startIcon={<DirectionsOutlined />}
+                  href={SITE.directions}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{ flexShrink: 0 }}
+                >
+                  Get directions
+                </Button>
+              </Stack>
+            </Paper>
+          </Grid>
+
+          <Grid item xs={12} md={5} sx={{ display: 'flex' }}>
+            <Paper variant="outlined" sx={{ p: { xs: 3, md: 4 }, borderRadius: 4, flex: 1, bgcolor: '#fff' }}>
+              <SectionHeading align="left" overline="Write to us" title="Send a message" sx={{ mb: 3 }} />
+              <Box component="form" noValidate onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+                <TextField
+                  label="Your name"
+                  required
+                  value={form.name}
+                  onChange={set('name')}
+                  error={showErrors && !!errors.name}
+                  helperText={showErrors ? errors.name : ''}
+                  autoComplete="name"
+                />
+                <TextField
+                  label="Mobile number (optional)"
+                  type="tel"
+                  value={form.phone}
+                  onChange={set('phone')}
+                  autoComplete="tel"
+                />
+                <TextField
+                  label="Your message"
+                  required
+                  multiline
+                  minRows={5}
+                  value={form.message}
+                  onChange={set('message')}
+                  error={showErrors && !!errors.message}
+                  helperText={showErrors ? errors.message : 'E.g. dates of stay, number of guests, questions'}
+                />
+                <Button type="submit" variant="contained" size="large" startIcon={<WhatsApp />}>
+                  Send via WhatsApp
+                </Button>
+                <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
+                  Your message opens in WhatsApp, ready to send to our team.
                 </Typography>
-
-                <Grid container spacing={4} justifyContent="center">
-                    {/* Left Side: Info and Map */}
-                    <Grid item xs={12} md={6}>
-                        <Paper elevation={3} sx={{ padding: 3 }}>
-                            <Typography variant="h6" gutterBottom>
-                                Kedarling Yatri Nivas
-                            </Typography>
-                            <Typography gutterBottom>
-                                📍 Mahalxmi Temple, Tarabai Road, Opp. Babujamal Darga, Kolhapur, Maharashtra
-                            </Typography>
-                            <Typography gutterBottom>📞 <a href="tel:+919960973828" style={{ color: "inherit" }}>+91 99609 73828</a></Typography>
-                            <Typography gutterBottom>📧 <a href="mailto:info@kedarlingyatrinivas.com" style={{ color: "inherit" }}>info@kedarlingyatrinivas.com</a></Typography>
-
-                            <Box mt={3}>
-                                <iframe
-                                    title="kedarling-yatri-nivas-location"
-                                    src="https://maps.google.com/maps?q=16.6945463653094,74.21958054196855&z=17&output=embed"
-                                    width="100%"
-                                    height="350"
-                                    style={{ border: 0, borderRadius: 8 }}
-                                    allowFullScreen=""
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                />
-
-                                <Button
-                                    variant="contained"
-                                    fullWidth
-                                    sx={{ mt: 2 }}
-                                    href="https://www.google.com/maps/dir/?api=1&destination=16.6945463653094,74.21958054196855"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    Get Directions
-                                </Button>
-                            </Box>
-                        </Paper>
-                    </Grid>
-
-                    {/* Right Side: Contact Form */}
-                    <Grid item xs={12} md={6}>
-                        <Paper elevation={3} sx={{ padding: 3 }}>
-                            <Typography variant="h6" gutterBottom>
-                                Send Us a Message
-                            </Typography>
-                            <Box
-                                component="form"
-                                sx={{
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    gap: 2,
-                                }}
-                            >
-                                <TextField label="Your Name" variant="outlined" fullWidth />
-                                <TextField label="Your Email" variant="outlined" fullWidth />
-                                <TextField
-                                    label="Message"
-                                    variant="outlined"
-                                    multiline
-                                    rows={4}
-                                    fullWidth
-                                />
-                                <Button variant="contained" color="primary">
-                                    Send Message
-                                </Button>
-                            </Box>
-                        </Paper>
-                    </Grid>
-                </Grid>
-            </Box>
-            <Footer />
-        </>
-    );
+              </Box>
+            </Paper>
+          </Grid>
+        </Grid>
+        </Box>
+      </Box>
+    </Layout>
+  );
 };
 
 export default Contactus;
