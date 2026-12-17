@@ -18,7 +18,7 @@ import {
   formatINR,
   HOTEL_PHONE_DISPLAY,
   HOTEL_PHONE_TEL,
-  bookingWhatsappLink,
+  HOTEL_WHATSAPP,
   normalisePhone,
   roomTypeInfo,
 } from './bookingUtils';
@@ -38,7 +38,11 @@ const Detail = ({ label, children }) => (
 function BookingConfirmation({ booking }) {
   const ref = bookingReference(booking.id);
   const nights = booking.nights;
-  const whatsappLink = bookingWhatsappLink(booking);
+  const whatsappText = encodeURIComponent(
+    `Hello, I have made a booking at Kedarling Yatri Nivas.\nBooking ID: ${ref}\nName: ${booking.guest.name}\nStay: ${formatDate(
+      booking.stay.checkIn
+    )} to ${formatDate(booking.stay.checkOut)}`
+  );
 
   return (
     <>
@@ -57,9 +61,9 @@ function BookingConfirmation({ booking }) {
         variant="outlined"
         sx={{ borderRadius: 3, overflow: 'hidden', maxWidth: 720, mx: 'auto' }}
       >
-        <Box sx={{ background: 'linear-gradient(135deg, #6B0F1A 0%, #4A0A12 100%)', color: 'common.white', textAlign: 'center', py: { xs: 3, sm: 4 }, px: 2 }}>
-          <CheckCircle sx={{ fontSize: 56, color: '#E0BE73' }} />
-          <Typography variant="h4" sx={{ mt: 1 }}>
+        <Box sx={{ bgcolor: 'success.main', color: 'common.white', textAlign: 'center', py: { xs: 3, sm: 4 }, px: 2 }}>
+          <CheckCircle sx={{ fontSize: 56 }} />
+          <Typography variant="h5" fontWeight={800} sx={{ mt: 1 }}>
             Booking received!
           </Typography>
           <Typography sx={{ opacity: 0.9 }}>Thank you, {booking.guest.name.split(' ')[0]}.</Typography>
@@ -70,7 +74,7 @@ function BookingConfirmation({ booking }) {
             <Typography variant="body2" color="text.secondary">
               Booking ID
             </Typography>
-            <Typography variant="h4" fontWeight={800} letterSpacing={2} sx={{ fontFamily: 'Inter, sans-serif', fontVariantNumeric: 'lining-nums' }}>
+            <Typography variant="h4" fontWeight={800} letterSpacing={2}>
               {ref}
             </Typography>
             <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 1 }}>
@@ -114,7 +118,7 @@ function BookingConfirmation({ booking }) {
             {booking.guest.email && <Detail label="Email">{booking.guest.email}</Detail>}
           </Box>
 
-          <Alert severity="info" sx={{ mt: 1, '& a': { color: 'primary.main', fontWeight: 600 } }}>
+          <Alert severity="info" sx={{ mt: 1 }}>
             {booking.paymentMethod === 'online'
               ? 'We will verify your UPI payment and confirm your booking. '
               : `Please pay ${formatINR(booking.total)} at the front desk at check-in. `}
@@ -136,7 +140,7 @@ function BookingConfirmation({ booking }) {
               variant="outlined"
               color="success"
               startIcon={<WhatsApp />}
-              href={whatsappLink}
+              href={`https://wa.me/${HOTEL_WHATSAPP}?text=${whatsappText}`}
               target="_blank"
               rel="noopener noreferrer"
             >

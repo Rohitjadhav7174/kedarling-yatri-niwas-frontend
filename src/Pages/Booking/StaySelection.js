@@ -100,7 +100,7 @@ function RoomTypeCard({ group, quantity, onQuantityChange, nights }) {
         image={info.image}
         alt={info.name}
         sx={{
-          width: { xs: '100%', sm: 220, lg: 280, xl: 320 },
+          width: { xs: '100%', sm: 220 },
           height: { xs: 180, sm: 'auto' },
           minHeight: { sm: 190 },
           objectFit: 'cover',
@@ -136,7 +136,7 @@ function RoomTypeCard({ group, quantity, onQuantityChange, nights }) {
 
         <Stack direction="row" flexWrap="wrap" useFlexGap spacing={0.75}>
           {group.amenities.map((a) => (
-            <Chip key={a} label={a} size="small" sx={{ bgcolor: '#F3EADB' }} />
+            <Chip key={a} label={a} size="small" sx={{ bgcolor: 'grey.100' }} />
           ))}
         </Stack>
 
