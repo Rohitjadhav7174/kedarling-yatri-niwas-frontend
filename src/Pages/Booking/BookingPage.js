@@ -32,6 +32,7 @@ import ReviewPayment, { validatePayment } from './ReviewPayment';
 import BookingSummary from './BookingSummary';
 import BookingConfirmation from './BookingConfirmation';
 import {
+  addDaysYMD,
   API_BASE_URL,
   formatINR,
   HOTEL_PHONE_DISPLAY,
@@ -57,7 +58,8 @@ function useInitialStay() {
     let checkIn = toYMD(params.get('checkIn') || state.checkInDate || '');
     let checkOut = toYMD(params.get('checkOut') || state.checkOutDate || '');
     if (checkIn && checkIn < todayYMD()) checkIn = '';
-    if (!checkIn || (checkOut && checkOut <= checkIn)) checkOut = '';
+    if (!checkIn) checkIn = todayYMD();
+    if (!checkOut || checkOut <= checkIn) checkOut = addDaysYMD(checkIn, 1);
     const adults = Math.min(12, Math.max(1, parseInt(params.get('adults'), 10) || 2));
     const children = Math.min(8, Math.max(0, parseInt(params.get('children'), 10) || 0));
     return {
@@ -236,7 +238,7 @@ function BookingPage() {
       if (payment.method === 'online' && payment.proof) formData.append('paymentProof', payment.proof);
 
       const res = await axios.post(`${API_BASE_URL}/api/bookings`, formData);
-      setBooking({
+      const saved = {
         id: res.data._id,
         emailSent: res.data.emailSent,
         total: res.data.totalAmount ?? total,
@@ -245,7 +247,8 @@ function BookingPage() {
         guest,
         rooms: selectedRooms,
         paymentMethod: payment.method,
-      });
+      };
+      setBooking(saved);
       topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
       const message = error.response?.data?.message || error.response?.data?.error;
@@ -303,6 +306,20 @@ function BookingPage() {
   const continueLabel =
     step === 2 ? (submitting ? 'Confirming…' : `Confirm booking · ${formatINR(total)}`) : 'Continue';
 
+  const continueButton = (
+    <Button
+      variant="contained"
+      size="large"
+      fullWidth={isDesktop}
+      onClick={handleContinue}
+      disabled={submitting}
+      endIcon={submitting ? <CircularProgress size={18} color="inherit" /> : step < 2 ? <ArrowForward /> : null}
+      sx={{ px: { xs: 2.5, sm: 4 }, py: 1.25, fontWeight: 700, whiteSpace: 'nowrap' }}
+    >
+      {continueLabel}
+    </Button>
+  );
+
   let content;
   if (BOOKING_CLOSED) {
     content = <ClosedNotice />;
@@ -311,7 +328,7 @@ function BookingPage() {
   } else {
     content = (
       <Grid container spacing={{ xs: 2, md: 4 }} alignItems="flex-start">
-        <Grid item xs={12} md={8}>
+        <Grid item xs={12} md={8} xl={9}>
           {!isDesktop && selectedRooms.length > 0 && (
             <Accordion disableGutters variant="outlined" sx={{ borderRadius: 3, mb: 2, '&:before': { display: 'none' } }}>
               <AccordionSummary expandIcon={<ExpandMore />}>
@@ -367,7 +384,9 @@ function BookingPage() {
             />
           )}
 
-          {/* Navigation: sticks to the bottom of the screen on phones */}
+          {/* Navigation: sticks to the bottom of the screen on phones.
+              On desktop the Continue button sits under the total in the sidebar. */}
+          {(!isDesktop || step > 0) && (
           <Paper
             elevation={isDesktop ? 0 : 8}
             sx={{
@@ -405,23 +424,17 @@ function BookingPage() {
               )
             )}
             <Box sx={{ flex: 1 }} />
-            <Button
-              variant="contained"
-              size="large"
-              onClick={handleContinue}
-              disabled={submitting}
-              endIcon={submitting ? <CircularProgress size={18} color="inherit" /> : step < 2 ? <ArrowForward /> : null}
-              sx={{ px: { xs: 2.5, sm: 4 }, py: 1.25, fontWeight: 700, whiteSpace: 'nowrap' }}
-            >
-              {continueLabel}
-            </Button>
+            {!isDesktop && continueButton}
           </Paper>
+          )}
         </Grid>
 
         {isDesktop && (
-          <Grid item md={4} sx={{ position: 'sticky', top: 88 }}>
-            {summary}
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 2, px: 1 }}>
+          <Grid item md={4} xl={3} sx={{ position: 'sticky', top: 88 }}>
+            <BookingSummary stay={stay} nights={nights} selectedRooms={selectedRooms} total={total}>
+              {continueButton}
+            </BookingSummary>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 2, px: 1, '& a': { color: 'primary.main', fontWeight: 600 } }}>
               Need help? Call <a href={HOTEL_PHONE_TEL}>{HOTEL_PHONE_DISPLAY}</a>
             </Typography>
           </Grid>
@@ -433,13 +446,13 @@ function BookingPage() {
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <Header />
-      <Box sx={{ bgcolor: '#f6f7f9', minHeight: '80vh', pb: { xs: 4, md: 8 } }}>
+      <Box sx={{ bgcolor: 'background.default', minHeight: '80vh', pb: { xs: 4, md: 8 } }}>
         <Box ref={topRef} sx={{ bgcolor: 'background.paper', borderBottom: 1, borderColor: 'divider', mb: { xs: 2, md: 4 }, scrollMarginTop: 72 }}>
-          <Container maxWidth="lg" sx={{ py: { xs: 2.5, md: 4 } }}>
-            <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 2 }}>
+          <Container maxWidth={false} sx={{ py: { xs: 2.5, md: 4 }, px: { xs: 2, sm: 3, md: 5 } }}>
+            <Typography variant="overline" color="secondary.dark">
               Kedarling Yatri Nivas · Kolhapur
             </Typography>
-            <Typography variant="h4" component="h1" fontWeight={800} sx={{ fontSize: { xs: '1.6rem', md: '2.1rem' } }}>
+            <Typography variant="h4" component="h1" sx={{ fontSize: { xs: '1.75rem', md: '2.4rem' } }}>
               {booking ? 'Booking received' : 'Book your stay'}
             </Typography>
             {!BOOKING_CLOSED && !booking && (
@@ -453,7 +466,7 @@ function BookingPage() {
             )}
           </Container>
         </Box>
-        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
+        <Container maxWidth={false} sx={{ px: { xs: 2, sm: 3, md: 5 } }}>
           {content}
         </Container>
       </Box>

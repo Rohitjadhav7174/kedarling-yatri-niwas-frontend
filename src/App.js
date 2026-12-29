@@ -3,7 +3,6 @@
 
   import Home from "./Pages/Home/Home";
   import About from "./Pages/AboutUs/About";
-  import RoomCard from "./Pages/Home/RoomCard";
   import theme from "./Theme";
   import { ThemeProvider } from "@mui/material/styles";
   import Contactus from "./Pages/Home/Contactus";
@@ -21,7 +20,7 @@
     <Route path="/" element={<Home />} />
     <Route path="/home" element={<Navigate to="/" />} />
     <Route path="/about-us" element={<About />} />
-    <Route path="/rooms-card" element={<RoomCard />} />
+    <Route path="/rooms-card" element={<HotelBookingForm />} />
     <Route path="/Contact" element={<Contactus />} />
     <Route path="/Gallery" element={<Gallery />} />
     <Route path="/add-room" element={<AddRoom />} />
